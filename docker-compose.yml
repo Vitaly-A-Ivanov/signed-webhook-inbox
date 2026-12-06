@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: inbox
+      POSTGRES_PASSWORD: fake-local-postgres-password
+      POSTGRES_DB: webhook_inbox_dev
+    ports:
+      - "127.0.0.1:5442:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U inbox -d webhook_inbox_dev"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - inbox_pgdata:/var/lib/postgresql/data
+
+volumes:
+  inbox_pgdata:
